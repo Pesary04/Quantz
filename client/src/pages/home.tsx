@@ -11,6 +11,7 @@ import { FooterDisclaimer, FormDisclaimer } from "@/components/legal-disclaimer"
 import { HoneypotField, useBotProtection } from "@/components/bot-protection";
 import { LatestNewsPopup } from "@/components/latest-news-popup";
 import { NewsletterSpotlight } from "@/components/newsletter-spotlight";
+import { FestiveBar, FestiveSection, HeroSparkle, HeroGreeting, HangingBaubles, StringLights, isFestive } from "@/components/festive";
 import { advisorMessageSchema, contactSchema, firstError, vehicleQuoteSchema } from "@shared/enquiry-validation";
 import {
   useSiteContent, useSiteSettings, serviceIcon, serviceTheme, telHref,
@@ -41,7 +42,8 @@ function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 shadow-lg" style={{ background: "#1E3F72" }} data-testid="navbar">
+    <header className="sticky top-0 z-50 site-header" data-testid="navbar">
+      <FestiveBar />
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-24">
         <a href="#home" className="flex-shrink-0" data-testid="logo">
           <img src="/quantz-logo-white-text.png" alt="Quantz Financial Services" className="h-24 w-auto" />
@@ -75,8 +77,7 @@ function Navbar() {
             <span>+264 81 820 1522</span>
           </a>
           <a href="#contact"
-            className="px-5 py-2 rounded-lg text-sm font-bold transition-all hover:shadow-lg hover:scale-105"
-            style={{ background: "white", color: "#1E3F72" }}
+            className="btn-gold px-5 py-2.5 rounded-lg text-sm font-semibold"
             data-testid="button-nav-cta"
           >Get a Quote</a>
         </div>
@@ -103,52 +104,56 @@ function Navbar() {
           <a href="#contact" className="block w-full text-center px-5 py-2.5 rounded-lg text-sm font-bold" style={{ background: "white", color: "#1E3F72" }}>Get a Quote</a>
         </div>
       )}
+      <StringLights />
     </header>
   );
 }
 
 function HeroSection() {
+  const festive = isFestive();
   return (
-    <section id="home" className="relative overflow-hidden min-h-[600px] flex items-center" data-testid="hero-section">
+    <section id="home" className="hero relative overflow-hidden min-h-[640px] md:min-h-[720px] flex items-center" data-testid="hero-section">
       <div className="absolute inset-0">
-        <img src="/images/hero-light.png" alt="Happy Namibian family" className="w-full h-full object-cover object-center" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(0,48,135,0.82) 0%, rgba(0,48,135,0.70) 45%, rgba(0,48,135,0.35) 70%, rgba(0,48,135,0.10) 100%)" }}/>
+        <img src="/images/hero-light.png" alt="Happy Namibian family" className="w-full h-full object-cover object-center scale-105" />
+        <div className="absolute inset-0 hero-overlay"/>
       </div>
+      <HeroSparkle />
+      <HangingBaubles />
 
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-24 md:py-32 w-full">
-        <div className="max-w-2xl">
-          <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-snug mb-5" data-testid="hero-title">
-            Your Partner in<br />
-            <span className="text-blue-300 font-extrabold">Financial Confidence</span>
+        <div className="max-w-2xl hero-copy">
+          <HeroGreeting />
+          <h1 className="font-display text-white text-[2.5rem] md:text-6xl lg:text-[4.25rem] leading-[1.05] mb-6" data-testid="hero-title">
+            Your partner in financial confidence
           </h1>
-          <p className="text-blue-100/90 text-base md:text-lg leading-relaxed mb-8 max-w-xl" data-testid="hero-description">
-            From protecting your loved ones and assets to building wealth and planning for retirement,
-            Quantz Financial Services supports you with solutions tailored to your evolving needs.
+          <p className="text-blue-50/85 text-base md:text-lg leading-relaxed mb-10 max-w-xl" data-testid="hero-description">
+            {festive
+              ? "This Christmas, protect the people and things you love, and step into 2027 with a plan for wealth and retirement that fits your life."
+              : "From protecting your loved ones and assets to building wealth and planning for retirement, Quantz Financial Services supports you with solutions tailored to your evolving needs."}
           </p>
-          <div className="flex flex-wrap gap-4" data-testid="hero-cta">
+          <div className="flex flex-wrap gap-3" data-testid="hero-cta">
             <a href="#contact"
-              className="flex items-center gap-2 px-7 py-3.5 bg-white text-blue-800 font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl text-sm"
+              className="btn-gold flex items-center gap-2 px-7 py-4 font-semibold rounded-xl text-sm"
               data-testid="button-get-quote-hero"
-            >Get a Free Quote <ArrowRight className="w-4 h-4" aria-hidden="true"/></a>
+            >Get a free quote <ArrowRight className="w-4 h-4" aria-hidden="true"/></a>
             <a href="#services"
-              className="flex items-center gap-2 px-7 py-3.5 border-2 border-white/50 text-white font-semibold rounded-xl hover:bg-white/10 transition-all text-sm"
+              className="flex items-center gap-2 px-7 py-4 border border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-white/70 transition-colors text-sm backdrop-blur-sm"
               data-testid="button-our-services"
-            >Explore Services</a>
+            >Explore services</a>
           </div>
-          <div className="flex flex-wrap gap-8 mt-10 pt-10 border-t border-white/15">
+          <dl className="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-white/15 max-w-lg">
             {[
-              { icon: Users, label: "500+ Clients Served" },
-              { icon: Award, label: "Trusted Since 2007" },
-              { icon: Globe, label: "Nationwide Coverage" },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-2.5 text-white/85 text-sm">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                  <Icon className="w-4 h-4 text-blue-200" aria-hidden="true"/>
-                </div>
-                <span>{label}</span>
+              { value: "500+", label: "Clients served" },
+              { value: "2007", label: "Trusted since" },
+              { value: "14", label: "Regions, nationwide" },
+            ].map(({ value, label }) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd className="font-display text-white text-3xl md:text-4xl">{value}</dd>
+                <dd className="text-blue-100/70 text-xs md:text-sm mt-1">{label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -252,8 +257,8 @@ function ServicesSection() {
     <section id="services" className="py-20 md:py-28 bg-white" data-testid="services-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">What We Offer</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="services-title">
+          <div className="section-kicker mb-4">What We Offer</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="services-title">
             Comprehensive Financial Protection
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto text-base">
@@ -268,7 +273,7 @@ function ServicesSection() {
             <a
               key={i}
               href={svc.href || "#contact"}
-              className="group bg-white rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className="group card-lift bg-white rounded-2xl border border-slate-200/70 overflow-hidden flex flex-col"
               data-testid={`card-service-${i}`}
             >
               <div className="relative h-44 overflow-hidden">
@@ -311,7 +316,7 @@ function ServicesSection() {
           <button
             onClick={() => document.dispatchEvent(new CustomEvent("openAdvisorModal"))}
             className="inline-flex items-center gap-2 px-8 py-4 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all text-sm"
-            style={{ background: `linear-gradient(135deg, #1E3F72, #00A896)` }}
+            style={{ background: "linear-gradient(135deg, #14294A, #1E3F72)" }}
             data-testid="button-services-cta"
           >Speak to an Advisor <ArrowRight className="w-4 h-4" aria-hidden="true"/></button>
         </div>
@@ -328,7 +333,7 @@ const whyPoints = [
 
 function WhyUsSection() {
   return (
-    <section id="why-us" className="py-20 md:py-28 bg-[#f2f2f2] overflow-hidden" data-testid="why-us-section">
+    <section id="why-us" className="py-20 md:py-28 bg-[#F4F6FA] overflow-hidden" data-testid="why-us-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
@@ -350,12 +355,12 @@ function WhyUsSection() {
           </div>
 
           <div>
-            <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-5">Our Promise</div>
+            <div className="section-kicker mb-5">Our Promise</div>
             <p className="text-gray-600 text-base leading-relaxed mb-6" data-testid="about-description">
               Quantz Financial Services provides tailored insurance and financial protection solutions
               designed to safeguard your life, assets, and future.
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8" data-testid="why-us-title">
+            <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-8" data-testid="why-us-title">
               Why Choose Quantz?
             </h2>
             <div className="space-y-6">
@@ -398,8 +403,8 @@ function PartnersSection() {
       <div className="max-w-4xl mx-auto px-4">
         <div className="rounded-2xl border border-gray-200 bg-gray-50 px-8 py-8 mb-6">
           <div className="text-center mb-8">
-            <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-1">In Partnership With</p>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800" data-testid="partners-title">Namibia's Leading Insurers</h2>
+            <p className="section-kicker mb-2">In Partnership With</p>
+            <h2 className="font-display text-2xl md:text-3xl text-[#14294A]" data-testid="partners-title">Namibia's Leading Insurers</h2>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-6 justify-items-center">
             {insurers.map((p, i) => (
@@ -418,8 +423,8 @@ function PartnersSection() {
       <div className="mx-auto max-w-4xl px-4">
         <div className="rounded-2xl border border-gray-200 bg-gray-50 px-8 py-8">
           <div className="text-center mb-8">
-            <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-1">Also Partnering With</p>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800" data-testid="asset-managers-title">Asset Management Partners</h2>
+            <p className="section-kicker mb-2">Also Partnering With</p>
+            <h2 className="font-display text-2xl md:text-3xl text-[#14294A]" data-testid="asset-managers-title">Asset Management Partners</h2>
           </div>
           <div className="grid grid-cols-2 gap-6 justify-items-center max-w-xs mx-auto">
             {assetManagers.map((p, i) => (
@@ -445,11 +450,11 @@ function HowItWorksSection() {
     { n: "03", title: "You Choose", desc: "Review your tailored options and select the plan that gives you complete peace of mind.", img: "/images/hero-family.png" },
   ];
   return (
-    <section className="py-20 md:py-28 bg-[#f2f2f2]" data-testid="how-it-works-section">
+    <section className="py-20 md:py-28 bg-[#F4F6FA]" data-testid="how-it-works-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Simple Process</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="how-it-works-title">How It Works</h2>
+          <div className="section-kicker mb-4">Simple Process</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="how-it-works-title">How It Works</h2>
           <p className="text-gray-500 text-base max-w-md mx-auto">Getting the right cover is simple we guide you every step of the way.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
@@ -490,8 +495,8 @@ function FormsSection() {
     <section className="py-20 md:py-24 bg-white border-t border-gray-200" data-testid="forms-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Quick Access</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="forms-title">Downloadable Forms &amp; Documents</h2>
+          <div className="section-kicker mb-4">Quick Access</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="forms-title">Downloadable Forms &amp; Documents</h2>
           <p className="text-gray-500 max-w-xl mx-auto text-base">Access all the forms you need in one place quickly and securely.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -526,8 +531,8 @@ function MarketWatchSection() {
     <section className="py-16 md:py-20 bg-white border-t border-gray-100" data-testid="market-watch-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-10">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Live Data</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="market-watch-title">Market Watch – Live Indices</h2>
+          <div className="section-kicker mb-4">Live Data</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="market-watch-title">Market Watch – Live Indices</h2>
           <p className="text-gray-500 max-w-lg mx-auto text-base">Stay informed with live market data from the Namibian and South African stock exchanges.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -579,11 +584,11 @@ function MarketWatchSection() {
 
 function AdvisorSection() {
   return (
-    <section className="py-20 md:py-24 bg-[#f2f2f2] border-t border-gray-200" data-testid="advisor-section">
+    <section className="py-20 md:py-24 bg-[#F4F6FA] border-t border-gray-200" data-testid="advisor-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Meet Your Advisor</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="advisor-title">Know Your Financial Advisor</h2>
+          <div className="section-kicker mb-4">Meet Your Advisor</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="advisor-title">Know Your Financial Advisor</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
           <div className="relative rounded-3xl overflow-hidden shadow-xl bg-gray-100">
@@ -621,7 +626,7 @@ function AdvisorSection() {
             <button
               onClick={() => document.dispatchEvent(new CustomEvent("openAdvisorModal"))}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm shadow-md hover:opacity-90 transition-all"
-              style={{ background: `linear-gradient(135deg, #1E3F72, #00A896)` }}
+              style={{ background: "linear-gradient(135deg, #14294A, #1E3F72)" }}
               data-testid="button-advisor-contact"
             >
               Book a Consultation <ArrowRight className="w-4 h-4" aria-hidden="true"/>
@@ -643,8 +648,8 @@ function TestimonialsSection() {
     <section className="py-20 md:py-28 bg-white" data-testid="testimonials-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Client Stories</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-testid="testimonials-title">What Our Clients Say</h2>
+          <div className="section-kicker mb-4">Client Stories</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4" data-testid="testimonials-title">What Our Clients Say</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-7">
           {testimonials.map((t, i) => (
@@ -742,7 +747,7 @@ function ContactSection() {
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <div>
-            <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/80 text-xs font-semibold uppercase tracking-wide mb-6">Get In Touch</div>
+            <div className="section-kicker section-kicker--light mb-6">Get In Touch</div>
             <h2 className="text-white text-3xl md:text-4xl font-bold mb-4" data-testid="contact-title">Ready for Proper Protection?</h2>
             <p className="text-blue-200 text-base mb-10">
               Speak to one of our expert advisors today. We will find the right cover for you
@@ -1178,11 +1183,11 @@ function AdvisorModal() {
 
 function CarInsuranceAdSection() {
   return (
-    <section className="py-16 md:py-20 bg-[#f2f2f2] border-t border-gray-200" data-testid="car-insurance-ad-section">
+    <section className="py-16 md:py-20 bg-[#F4F6FA] border-t border-gray-200" data-testid="car-insurance-ad-section">
       <div className="max-w-5xl mx-auto px-4 md:px-8">
         <div className="text-center mb-8">
           <div className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide mb-4" style={{ background: "#e8f5f3", color: "#00A896" }}>Featured Coverage</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Car Insurance</h2>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-3">Car Insurance</h2>
           <p className="text-gray-500 max-w-xl mx-auto text-base">We compare quotes from all major insurers in Namibia to get you the best cover at a competitive price.</p>
         </div>
 
@@ -1221,8 +1226,8 @@ function TeamSection() {
     <section className="py-20 md:py-28 bg-white border-t border-gray-100" data-testid="team-section">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-14">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wide mb-4">Our People</div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Meet the Team</h2>
+          <div className="section-kicker mb-4">Our People</div>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-tight text-[#14294A] mb-4">Meet the Team</h2>
           <p className="text-gray-500 max-w-xl mx-auto text-base">The advisors behind your financial confidence.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -1378,7 +1383,7 @@ function BannerSlideshow() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#f2f2f2]" data-testid="home-page">
+    <div className="min-h-screen bg-[#F4F6FA]" data-testid="home-page">
       <Navbar />
       <LatestNewsPopup />
       <NewsletterSpotlight />
@@ -1392,6 +1397,7 @@ export default function Home() {
       <TestimonialsSection />
       <AdvisorSection />
       <TeamSection />
+      <FestiveSection />
       <ContactSection />
       <Footer />
       <AdvisorModal />
