@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Expand } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useSiteSettings } from "@/lib/site-content";
+import { formatIssueLine, useLatestIssue } from "@/lib/latest-issue";
 
 function FallbackCover({ issue }: { issue: string }) {
   return (
@@ -22,8 +23,9 @@ function FallbackCover({ issue }: { issue: string }) {
 
 export function NewsletterSpotlight() {
   const settings = useSiteSettings();
+  const latest = useLatestIssue();
   const [open, setOpen] = useState(false);
-  const issue = settings.newsletterIssue || "Our latest newsletter is out now";
+  const issue = latest ? formatIssueLine(latest) : settings.newsletterIssue || "Our latest newsletter is out now";
   const hasImage = Boolean(settings.newsletterImageUrl);
 
   const cover = hasImage ? (
@@ -109,16 +111,27 @@ export function NewsletterSpotlight() {
               {settings.newsletterCtaLabel || "Book a free insurance review"}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
-            {hasImage && (
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+            {latest?.slug ? (
+              <Link
+                href={`/news/${latest.slug}`}
+                className="inline-flex items-center justify-center rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
                 style={{ color: "#1C3F6E" }}
-                data-testid="button-newsletter-view"
+                data-testid="button-newsletter-read"
               >
                 Read the newsletter
-              </button>
+              </Link>
+            ) : (
+              hasImage && (
+                <button
+                  type="button"
+                  onClick={() => setOpen(true)}
+                  className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+                  style={{ color: "#1C3F6E" }}
+                  data-testid="button-newsletter-view"
+                >
+                  Read the newsletter
+                </button>
+              )
             )}
           </div>
         </motion.div>

@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useSiteSettings } from "@/lib/site-content";
+import { useLatestIssue } from "@/lib/latest-issue";
 
 const NAVY = "#1C3F6E";
 const BLUE = "#2D6FA3";
@@ -45,7 +46,7 @@ function IssueCover({ label, date, title }: { label: string; date: string; title
       </div>
 
       <div className="flex flex-col gap-3">
-        {["Where cover gaps usually hide", "Simple checks you can do today", "When to ask for a review"].map((line) => (
+        {["Practical guidance you can use", "Simple checks you can do today", "When to ask for a review"].map((line) => (
           <div key={line} className="flex items-center gap-3 text-sm text-gray-600">
             <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: BLUE }} aria-hidden="true" />
             <span>{line}</span>
@@ -63,7 +64,10 @@ function IssueCover({ label, date, title }: { label: string; date: string; title
 
 export function NewsletterSection() {
   const settings = useSiteSettings();
-  const issue = parseIssue(settings.newsletterIssue || "");
+  const latest = useLatestIssue();
+  const issue = latest
+    ? { label: latest.label, date: latest.date, title: latest.title }
+    : parseIssue(settings.newsletterIssue || "");
   const hasImage = Boolean(settings.newsletterImageUrl);
 
   return (

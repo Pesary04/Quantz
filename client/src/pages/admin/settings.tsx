@@ -40,8 +40,7 @@ const GROUPS: { heading: string; fields: FieldDef[] }[] = [
   {
     heading: "Quantz Insights newsletter",
     fields: [
-      { key: "newsletterImageUrl", label: "Current newsletter image", image: true, help: "Replace this each month with the new issue. The section is shown on the Home and News & Insights pages." },
-      { key: "newsletterIssue", label: "Issue title", placeholder: "Issue 1 | May 2026 – Why most Namibians are underinsured" },
+      { key: "newsletterImageUrl", label: "Current newsletter image", image: true, help: "Optional. The issue number, month and title update automatically from the newest published article in News & Insights." },
       { key: "newsletterCtaLabel", label: "Button label", placeholder: "Book a quick, no-obligation review with us." },
     ],
   },
