@@ -11,6 +11,7 @@ import {
   BundlePage, WillsEstatePage, InvestmentsPage,
 } from "@/pages/action-page";
 import NewsPage from "@/pages/news";
+import PolicyUpdatesPage from "@/components/policy-updates";
 import InsuranceReviewPage from "@/pages/insurance-review";
 import ArticlePage from "@/pages/article";
 import AdminLogin from "@/pages/admin/login";
@@ -37,6 +38,7 @@ function Router() {
 
       {/* Public news */}
       <Route path="/insurance-review" component={InsuranceReviewPage} />
+      <Route path="/policy-updates" component={PolicyUpdatesPage} />
       <Route path="/news" component={NewsPage} />
       <Route path="/news/:slug" component={ArticlePage} />
 

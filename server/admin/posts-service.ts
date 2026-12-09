@@ -27,6 +27,14 @@ async function uniqueSlug(base: string, ignoreId?: string): Promise<string> {
   }
 }
 
+/** Parse an editor-supplied publish date. A bare YYYY-MM-DD is taken as midday Windhoek time. */
+function parsePublishDate(value: string | null | undefined): Date | null {
+  if (!value) return null;
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00+02:00` : value;
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 export async function listAllPosts(): Promise<Post[]> {
   return db.select().from(posts).orderBy(desc(posts.updatedAt));
 }
@@ -56,6 +64,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<Post | undef
 export async function createPost(input: PostInput, authorId: string): Promise<Post> {
   const slug = await uniqueSlug(input.slug || input.title);
   const now = new Date();
+  const chosenDate = parsePublishDate(input.publishedAt);
   const rows = await db
     .insert(posts)
     .values({
@@ -66,7 +75,7 @@ export async function createPost(input: PostInput, authorId: string): Promise<Po
       coverImageUrl: input.coverImageUrl ?? null,
       status: input.status ?? "draft",
       authorId,
-      publishedAt: input.status === "published" ? now : null,
+      publishedAt: input.status === "published" ? chosenDate ?? now : null,
       createdAt: now,
       updatedAt: now,
     })
@@ -81,8 +90,9 @@ export async function updatePost(id: string, input: PostInput): Promise<Post | u
   const slug = input.slug ? await uniqueSlug(input.slug, id) : existing.slug;
   const status = input.status ?? existing.status;
   // Stamp publishedAt the first time a post becomes published.
+  const chosenDate = parsePublishDate(input.publishedAt);
   const publishedAt =
-    status === "published" ? existing.publishedAt ?? new Date() : null;
+    status === "published" ? chosenDate ?? existing.publishedAt ?? new Date() : null;
 
   const rows = await db
     .update(posts)

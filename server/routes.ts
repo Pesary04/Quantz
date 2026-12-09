@@ -170,7 +170,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   /* --------------------------- Public API -------------------------- */
-  app.get("/api/posts", async (_req, res) => send(res, await handlePublicList()));
+  app.get("/api/posts", async (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    send(res, await handlePublicList());
+  });
   app.get("/api/posts/:slug", async (req, res) => send(res, await handlePublicGet(req.params.slug)));
   app.get("/api/content", async (_req, res) => send(res, await handlePublicContent()));
   app.get("/api/site-settings", async (_req, res) => send(res, await handlePublicSettings()));

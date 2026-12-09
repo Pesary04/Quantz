@@ -11,6 +11,7 @@ import { FooterDisclaimer, FormDisclaimer } from "@/components/legal-disclaimer"
 import { HoneypotField, useBotProtection } from "@/components/bot-protection";
 import { LatestNewsPopup } from "@/components/latest-news-popup";
 import { NewsletterSpotlight } from "@/components/newsletter-spotlight";
+import { PolicyUpdateNotice, POLICY_UPDATE_TOPIC, POLICY_UPDATE_EVENT } from "@/components/policy-updates";
 import { FestiveBar, FestiveSection, HeroSparkle, HeroGreeting, HangingBaubles, StringLights, isFestive } from "@/components/festive";
 import { advisorMessageSchema, contactSchema, firstError, vehicleQuoteSchema } from "@shared/enquiry-validation";
 import {
@@ -690,6 +691,17 @@ function ContactSection() {
 
   const isVehicle = form.insuranceType === "Vehicle Insurance";
 
+  // "Notify Us of Changes" preselects the policy-update subject (same page via event, other pages via ?topic=).
+  useEffect(() => {
+    const select = () => setForm(prev => ({ ...prev, insuranceType: POLICY_UPDATE_TOPIC }));
+    if (new URLSearchParams(window.location.search).get("topic") === "policy-update") {
+      select();
+      setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 400);
+    }
+    document.addEventListener(POLICY_UPDATE_EVENT, select);
+    return () => document.removeEventListener(POLICY_UPDATE_EVENT, select);
+  }, []);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -803,7 +815,7 @@ function ContactSection() {
             <div className="flex items-center gap-3 mb-6">
               <img src="/quantz-logo.png" alt="Quantz" className="h-12 w-auto"/>
               <div>
-                <h3 className="text-gray-900 font-bold text-lg leading-tight">Request a Free Quote</h3>
+                <h3 className="text-gray-900 font-bold text-lg leading-tight">{form.insuranceType === POLICY_UPDATE_TOPIC ? "Notify Us of Changes" : "Request a Free Quote"}</h3>
                 <p className="text-gray-400 text-xs">We will get back to you within 24 hours</p>
               </div>
             </div>
@@ -835,9 +847,10 @@ function ContactSection() {
                   <input name="phone" value={form.phone} onChange={handleChange} type="tel" placeholder="+264 XX XXX XXXX" required className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" data-testid="input-phone"/>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1.5">Insurance Type</label>
+                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1.5">Subject</label>
                   <select name="insuranceType" value={form.insuranceType} onChange={handleChange} required className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all text-gray-700 bg-white" data-testid="select-insurance-type">
-                    <option value="">Select an insurance type</option>
+                    <option value="">Select a subject</option>
+                    <option>{POLICY_UPDATE_TOPIC}</option>
                     <option>Life Insurance</option>
                     <option>Pension Fund for Individuals</option>
                     <option>Pension Fund for Groups (Corporate)</option>
@@ -941,7 +954,7 @@ function ContactSection() {
 
                 <div>
                   <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1.5">Message (Optional)</label>
-                  <textarea name="message" value={form.message} onChange={handleChange} placeholder="Tell us more about what you are looking for…" rows={3} className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all resize-none" data-testid="input-message"/>
+                  <textarea name="message" value={form.message} onChange={handleChange} placeholder={form.insuranceType === POLICY_UPDATE_TOPIC ? "What has changed? e.g. new address, vehicle bought or sold, new driver…" : "Tell us more about what you are looking for…"} rows={3} className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all resize-none" data-testid="input-message"/>
                 </div>
                 {status === "error" && (
                   <p className="text-red-500 text-xs font-medium bg-red-50 border border-red-100 rounded-lg px-4 py-3">{feedback}</p>
@@ -1388,6 +1401,9 @@ export default function Home() {
       <LatestNewsPopup />
       <NewsletterSpotlight />
       <HeroSection />
+      <div className="bg-white px-4 md:px-8 pt-12 md:pt-16" id="policy-update-notice">
+        <div className="max-w-7xl mx-auto"><PolicyUpdateNotice /></div>
+      </div>
       <ServicesSection />
       <FormsSection />
       <WhyUsSection />

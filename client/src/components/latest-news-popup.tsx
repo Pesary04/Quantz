@@ -3,15 +3,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Newspaper, X } from "lucide-react";
-import type { Post } from "@/lib/admin-api";
+import { newestFirst, type Post } from "@/lib/admin-api";
 
 const DISMISS_KEY = "quantz-news-popup-dismissed";
 const SHOW_DELAY_MS = 1200;
 
 async function fetchPublicPosts(): Promise<Post[]> {
-  const res = await fetch("/api/posts");
+  const res = await fetch("/api/posts", { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load news.");
-  return (await res.json()).posts as Post[];
+  return newestFirst((await res.json()).posts as Post[]);
 }
 
 function formatDate(value: string | null): string {

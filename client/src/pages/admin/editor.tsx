@@ -33,6 +33,7 @@ export default function AdminEditor() {
   const [content, setContent] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<"draft" | "published">("draft");
+  const [publishDate, setPublishDate] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -50,6 +51,7 @@ export default function AdminEditor() {
       setContent(existing.content);
       setCoverImageUrl(existing.coverImageUrl);
       setStatus(existing.status);
+      setPublishDate(existing.publishedAt ? toDateInput(existing.publishedAt) : "");
     }
   }, [existing]);
 
@@ -80,9 +82,11 @@ export default function AdminEditor() {
         content,
         coverImageUrl: coverImageUrl,
         status,
+        publishedAt: publishDate || null,
       };
       await savePost(input, id);
       await queryClient.invalidateQueries({ queryKey: ["/api/admin/posts"] });
+      await queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
       toast({ title: isEditing ? "Article updated" : "Article created" });
       navigate("/admin/news");
     } catch (err) {
@@ -228,6 +232,11 @@ export default function AdminEditor() {
                   </SelectContent>
                 </Select>
               </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="publish-date">Publish date</Label>
+                <Input id="publish-date" type="date" value={publishDate} onChange={(e) => setPublishDate(e.target.value)} className="w-44" data-testid="input-publish-date" />
+                <p className="text-xs text-muted-foreground">Leave empty to use today. Sets the issue month.</p>
+              </div>
               <Button type="submit" disabled={saving || uploading} className="gap-2" data-testid="button-save">
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                 {isEditing ? "Save changes" : "Create article"}
@@ -238,4 +247,9 @@ export default function AdminEditor() {
       </main>
     </div>
   );
+}
+
+/** ISO timestamp -> YYYY-MM-DD in Windhoek time, for the date input. */
+function toDateInput(value: string): string {
+  return new Date(value).toLocaleDateString("en-CA", { timeZone: "Africa/Windhoek" });
 }

@@ -97,6 +97,13 @@ export const postInputSchema = z.object({
   content: z.string().max(100_000).optional().default(""),
   coverImageUrl: z.string().url().max(2000).nullable().optional(),
   status: z.enum(["draft", "published"]).optional().default("draft"),
+  /** Optional publish date (YYYY-MM-DD or ISO). Lets editors backdate or correct an issue date. */
+  publishedAt: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || !Number.isNaN(new Date(v).getTime()), "Publish date is not a valid date")
+    .nullable()
+    .optional(),
 });
 
 export type PostInput = z.infer<typeof postInputSchema>;

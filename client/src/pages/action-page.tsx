@@ -1,3 +1,4 @@
+import { PolicyUpdateNotice } from "@/components/policy-updates";
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react";
@@ -20,9 +21,9 @@ type Status = "idle" | "loading" | "success" | "error";
 /* ------------------------------- Shared shell ------------------------------- */
 
 function ActionShell({
-  label, headline, body, image, children,
+  label, headline, body, image, children, notice = false,
 }: {
-  label: string; headline: string; body: string; image: string; children: React.ReactNode;
+  label: string; headline: string; body: string; image: string; children: React.ReactNode; notice?: boolean;
 }) {
   return (
     <div className="min-h-screen bg-[#f2f2f2] flex flex-col" data-testid="action-page">
@@ -77,6 +78,7 @@ function ActionShell({
           <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-gray-100">
             {children}
           </div>
+          {notice && <div className="mt-8"><PolicyUpdateNotice compact /></div>}
 
           <p className="text-center text-sm text-gray-500 mt-6">
             {PAGE_FOOTER_LINE.split(CONTACT_PHONE)[0]}
@@ -418,7 +420,7 @@ export function VehicleQuotePage() {
   );
 
   return (
-    <ActionShell label={VEHICLE_COPY.label} headline={VEHICLE_COPY.headline} body={VEHICLE_COPY.body} image={VEHICLE_COPY.image}>
+    <ActionShell notice label={VEHICLE_COPY.label} headline={VEHICLE_COPY.headline} body={VEHICLE_COPY.body} image={VEHICLE_COPY.image}>
       {status === "success" ? (
         <SuccessCard message={feedback} />
       ) : (

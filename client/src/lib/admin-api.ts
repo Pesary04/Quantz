@@ -28,6 +28,7 @@ export interface PostInput {
   content?: string;
   coverImageUrl?: string | null;
   status?: "draft" | "published";
+  publishedAt?: string | null;
 }
 
 interface SessionResponse {
@@ -274,4 +275,10 @@ export async function saveSettings(settings: SiteSettings): Promise<SiteSettings
   const data = await readJson(res);
   if (!res.ok) throw new Error((data as { error?: string }).error || "Failed to save settings.");
   return (data as { settings: SiteSettings }).settings;
+}
+
+/** Newest published article first, so "latest" always means the most recent. */
+export function newestFirst(posts: Post[]): Post[] {
+  const time = (p: Post) => (p.publishedAt ? new Date(p.publishedAt).getTime() : 0);
+  return [...posts].sort((a, b) => time(b) - time(a));
 }

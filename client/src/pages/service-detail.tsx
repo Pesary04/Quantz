@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Phone, Mail, Shield, Car, HeartPulse, TrendingUp, PiggyBank, Banknote, HelpCircle, Users, Star, Scroll, Briefcase } from "lucide-react";
 import { FooterDisclaimer } from "@/components/legal-disclaimer";
+import { PolicyUpdateNotice } from "@/components/policy-updates";
 import { HoneypotField, useBotProtection } from "@/components/bot-protection";
 
 const BLUE = "#1e7bc4";
@@ -647,6 +648,7 @@ export default function ServiceDetail() {
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
         <div className="grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-14">
+            {svc.id === "short-term-insurance" && <PolicyUpdateNotice />}
 
             <div data-testid="section-what-is-it">
               <div className="flex items-center gap-3 mb-5">
@@ -738,6 +740,8 @@ export default function ServiceDetail() {
                 ))}
               </div>
             </div>
+
+            {svc.id !== "short-term-insurance" && <PolicyUpdateNotice />}
           </div>
 
           <div className="space-y-6">

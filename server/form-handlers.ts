@@ -118,6 +118,7 @@ export async function handleContact(body: unknown, clientIp?: string): Promise<H
   const parsed = contactSchema.safeParse(data);
   if (!parsed.success) return invalid(firstError(parsed.error));
   const { firstName, lastName, phone, insuranceType, message } = parsed.data;
+  const isPolicyUpdate = String(insuranceType).startsWith("Policy Update");
 
   await saveEnquirySafe({
     type: "contact",
@@ -135,11 +136,11 @@ export async function handleContact(body: unknown, clientIp?: string): Promise<H
       to: TO,
       cc: CC,
       replyTo: process.env.SMTP_USER,
-      subject: `New Quote Request | ${insuranceType} | ${firstName} ${lastName}`,
+      subject: `${isPolicyUpdate ? "Policy Update / Change of Details" : `New Quote Request | ${insuranceType}`} | ${firstName} ${lastName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
           <div style="background: linear-gradient(135deg, #1E3F72, #2D6FA3); padding: 28px 32px;">
-            <h2 style="color: white; margin: 0; font-size: 20px;">New Quote Request Received</h2>
+            <h2 style="color: white; margin: 0; font-size: 20px;">${isPolicyUpdate ? "Client Change of Details Received" : "New Quote Request Received"}</h2>
             <p style="color: rgba(255,255,255,0.75); margin: 6px 0 0; font-size: 13px;">Submitted via quantz.com.na</p>
           </div>
           <div style="padding: 28px 32px; background: #ffffff;">
